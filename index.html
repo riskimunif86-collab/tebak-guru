@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Guru SMPN 5 Kota Besi</title>
+<style>
+body{font-family:sans-serif;background:#fef3c7;text-align:center;padding:20px}
+.card{background:white;padding:20px;border-radius:20px;max-width:400px;margin:auto;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+button{display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#f59e0b;color:white;font-size:16px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🎮 Tebak Guru</h1>
+<p><b>SMPN 5 Kota Besi</b></p>
+<p id="skor">Skor: 0 | Soal: 1/5</p>
+<div class="card">
+<h2 id="soal">Loading...</h2>
+<div id="jawaban"></div>
+<p id="hasil"></p>
+<button onclick="soalBerikut()">Soal Berikutnya ➡️</button>
+</div>
+<script>
+const data=[
+{q:"Siapa Kepsek SMPN 5 Kota Besi?",a:["Lola Septian","Pipit Indah Ratna Dewi","Mam Nur"],b:1},
+{q:"Siapa Guru BP di SMPN 5 Kota Besi?",a:["Titi Romanti","Ifa","Lola Septian"],b:2},
+{q:"Siapa Wali Kelas 7A?",a:["Mam Nur","Ifa","Pipit Indah Ratna Dewi"],b:0},
+{q:"Siapa Wali Kelas 8D?",a:["Mam Nur","Titi Romanti","Ifa"],b:2},
+{q:"Siapa Wali Kelas 9D?",a:["Lola Septian","Titi Romanti","Ifa"],b:1},
+];
+let idx=0, skor=0, sudahJawab=false;
+function tampil(){
+  sudahJawab=false;
+  document.getElementById("soal").innerText=data[idx].q;
+  document.getElementById("skor").innerText=`Skor: ${skor} | Soal: ${idx+1}/5`;
+  document.getElementById("hasil").innerText="";
+  let h="";
+  data[idx].a.forEach((j,i)=>{ h+=`<button onclick="cek(${i},this)">${j}</button>` });
+  document.getElementById("jawaban").innerHTML=h;
+}
+function cek(i,btn){
+  if(sudahJawab) return; sudahJawab=true;
+  if(i===data[idx].b){ skor+=20; btn.style.background="#22c55e"; document.getElementById("hasil").innerText="✅ BENAR! Mantap!"; }
+  else{ btn.style.background="#ef4444"; document.getElementById("hasil").innerText="❌ Salah! Jawabannya: "+data[idx].a[data[idx].b]; }
+  document.getElementById("skor").innerText=`Skor: ${skor} | Soal: ${idx+1}/5`;
+}
+function soalBerikut(){
+  if(idx<4){ idx++; tampil(); }
+  else{ alert("Selesai! Skor akhir kamu: "+skor+"/100"); idx=0; skor=0; tampil(); }
+}
+tampil();
+</script>
+</body>
+  </html>
